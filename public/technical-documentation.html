@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Documentation — Kenya Food Bank Logistics &amp; Suitability Mapper</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --surface: #ffffff;
+        --bg: #f1f5f9;
+        --blue: #1e40af;
+        --green: #15803d;
+        --brown: #78350f;
+        --teal: #0f766e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.62;
+        font-size: 14.5px;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      code, pre, .mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+
+      /* Sticky Action Toolbar (Hidden in Print / PDF) */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: linear-gradient(90deg, #1e40af 0%, #15803d 55%, #78350f 100%);
+        color: #ffffff;
+        padding: 12px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 2px solid #92400e;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      }
+
+      .toolbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 16px;
+      }
+
+      .toolbar-brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        background: #ffffff;
+        padding: 2px;
+        object-fit: cover;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      .btn-light {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+      }
+
+      .btn-light:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .btn-primary {
+        background: #ffffff;
+        color: #1e3a8a;
+        border-color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: #f8fafc;
+      }
+
+      /* Main Document Container */
+      .doc-container {
+        max-width: 1020px;
+        margin: 28px auto 48px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+      }
+
+      .doc-cover {
+        padding: 36px 44px 30px;
+        background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 55%, #fffbeb 100%);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cover-top {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .cover-logo {
+        width: 68px;
+        height: 68px;
+        border-radius: 9999px;
+        background: #ffffff;
+        padding: 3px;
+        border: 2px solid #cbd5e1;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        flex-shrink: 0;
+      }
+
+      .doc-eyebrow {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+        margin-bottom: 4px;
+      }
+
+      .doc-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.18;
+      }
+
+      .doc-subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 780px;
+      }
+
+      .meta-grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .meta-card {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 13px;
+      }
+
+      .meta-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--subtle);
+      }
+
+      .meta-value {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 2px;
+      }
+
+      .doc-body {
+        padding: 36px 44px 44px;
+      }
+
+      .toc {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 32px;
+      }
+
+      .toc h2 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--subtle);
+      }
+
+      .toc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 24px;
+        font-size: 13.5px;
+      }
+
+      .toc a {
+        color: #1e40af;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .toc a:hover {
+        text-decoration: underline;
+      }
+
+      section.doc-section {
+        margin-top: 34px;
+        padding-top: 26px;
+        border-top: 1px solid var(--border);
+      }
+
+      section.doc-section:first-of-type {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .section-num {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--teal);
+        background: #f0fdfa;
+        border: 1px solid #99f6e4;
+        border-radius: 6px;
+        padding: 2px 8px;
+        margin-bottom: 6px;
+      }
+
+      h2.section-heading {
+        margin: 0 0 12px;
+        font-size: 21px;
+        font-weight: 700;
+      }
+
+      h3.sub-heading {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      p {
+        margin: 0 0 12px;
+        color: #334155;
+      }
+
+      ul, ol {
+        margin: 0 0 14px;
+        padding-left: 20px;
+        color: #334155;
+      }
+
+      li {
+        margin-bottom: 6px;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 18px;
+        font-size: 13px;
+        border: 1px solid var(--border);
+        table-layout: fixed;
+      }
+
+      th, td {
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+
+      th {
+        background: #f8fafc;
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 700;
+        color: var(--ink);
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: top;
+        color: #334155;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Code / Formula blocks */
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-size: 12.2px;
+        line-height: 1.55;
+        overflow-x: auto;
+        margin: 12px 0 16px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .formula-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #1e40af;
+        border-radius: 8px;
+        padding: 13px 16px;
+        margin: 12px 0 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12.8px;
+        color: #0f172a;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .callout {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-left: 4px solid #15803d;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 14px 0;
+        font-size: 13.5px;
+        color: #14532d;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Architecture Diagram Card */
+      .diagram-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 16px;
+        margin: 14px 0 18px;
+        break-inside: avoid;
+      }
+
+      .diagram-caption {
+        font-size: 12px;
+        color: var(--subtle);
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      /* Screenshots */
+      figure.screenshot-card {
+        margin: 18px 0 24px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        break-inside: avoid;
+      }
+
+      figure.screenshot-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--border);
+      }
+
+      figure.screenshot-card figcaption {
+        padding: 12px 16px;
+        background: #f8fafc;
+        font-size: 12.8px;
+        color: #334155;
+      }
+
+      figure.screenshot-card figcaption strong {
+        color: var(--ink);
+        display: block;
+        margin-bottom: 3px;
+        font-size: 13.5px;
+      }
+
+      .swatch {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        vertical-align: middle;
+        margin-right: 6px;
+        border: 1px solid rgba(15, 23, 42, 0.15);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-footer {
+        padding: 18px 44px;
+        background: #f8fafc;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--subtle);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 780px) {
+        .meta-grid, .toc-grid {
+          grid-template-columns: 1fr;
+        }
+        .doc-cover, .doc-body, .doc-footer {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 13mm 12mm;
+        }
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        body {
+          background: #ffffff;
+          font-size: 11pt;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .doc-container {
+          margin: 0;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          max-width: 100%;
+        }
+        .doc-cover {
+          padding: 20px 24px;
+        }
+        .doc-body {
+          padding: 20px 24px;
+        }
+        .doc-footer {
+          padding: 12px 24px;
+        }
+        section.doc-section {
+          break-inside: auto;
+        }
+        .section-num {
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+        table, pre, .formula-box, .callout, .diagram-card, figure.screenshot-card {
+          break-inside: avoid;
+        }
+        h2, h3 {
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Interactive Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-brand">
+        <img src="/favicon.ico" alt="Kenya Food Bank Mapper logo" />
+        <span>Kenya Food Bank Mapper — Technical Documentation</span>
+      </div>
+      <div class="toolbar-actions">
+        <a href="/" class="btn btn-light">Return to Live App</a>
+        <a
+          href="/Kenya_Food_Bank_Technical_Documentation.pdf"
+          download="Kenya_Food_Bank_Technical_Documentation.pdf"
+          class="btn btn-light"
+        >
+          Download PDF File
+        </a>
+        <button type="button" onclick="window.print()" class="btn btn-primary">
+          Print / Export as PDF
+        </button>
+      </div>
+    </div>
+
+    <main class="doc-container">
+      <!-- Cover Header -->
+      <header class="doc-cover">
+        <div class="cover-top">
+          <img
+            src="/favicon.ico"
+            alt="Kenya Food Bank Logistics & Suitability Mapper emblem"
+            class="cover-logo"
+          />
+          <div>
+            <div class="doc-eyebrow">System Architecture, Methodology &amp; Engineering Reference</div>
+            <h1 class="doc-title">Kenya Food Bank Logistics &amp; Suitability Mapper</h1>
+          </div>
+        </div>
+        <p class="doc-subtitle">
+          Comprehensive technical documentation covering geospatial design architecture,
+          47-county KNBS household vulnerability indicators, WorldPop density visualization,
+          multi-criteria dispatch hub suitability modeling, and frontend UI engineering.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">Spatial Scope</div>
+            <div class="meta-value">All 47 Kenyan Counties</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Candidate Hubs</div>
+            <div class="meta-value">141 Highway Sites (3/County)</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Core Runtime</div>
+            <div class="meta-value">React 19 + TypeScript + Vite</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Mapping Engine</div>
+            <div class="meta-value">Google Maps JS + deck.gl</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="doc-body">
+        <!-- Table of Contents -->
+        <nav class="toc" aria-label="Table of Contents">
+          <h2>Contents</h2>
+          <div class="toc-grid">
+            <a href="#sec-1">1. Executive Summary &amp; Objectives</a>
+            <a href="#sec-4">4. Core Application Functionalities</a>
+            <a href="#sec-2">2. Design Architecture &amp; Component Topology</a>
+            <a href="#sec-5">5. Data Sources, Methodology &amp; Scoring Formulas</a>
+            <a href="#sec-3">3. Annotated UI &amp; Feature Screenshots</a>
+            <a href="#sec-6">6. Data Schema, Reliability &amp; Build Pipeline</a>
+          </div>
+        </nav>
+
+        <!-- Section 1 -->
+        <section id="sec-1" class="doc-section">
+          <span class="section-num">SECTION 01</span>
+          <h2 class="section-heading">Executive Summary &amp; System Purpose</h2>
+          <p>
+            The <strong>Kenya Food Bank Logistics &amp; Suitability Mapper</strong> is a single-page
+            geospatial decision-support application built for humanitarian food-bank planners,
+            supply-chain coordinators, and school-feeding nutrition teams across Kenya. It unifies
+            county-level socioeconomic vulnerability metrics with sub-county settlement clustering
+            and major highway corridor geometry inside a high-contrast split-pane console and
+            interactive Google Maps canvas.
+          </p>
+          <p>
+            Rather than treating national hunger metrics and warehouse siting as disconnected tasks,
+            the platform establishes a continuous two-stage operational workflow:
+          </p>
+          <ul>
+            <li>
+              <strong>Stage 1 — National Triage (47 Counties):</strong> Compare all 47 counties across
+              three choropleth lenses—<em>Food Budget Vulnerability</em>, <em>Market Dependency</em>,
+              and <em>Child Nutrition Targeting</em>—to pinpoint acute humanitarian need and decide
+              between direct food distribution versus local agricultural surplus procurement.
+            </li>
+            <li>
+              <strong>Stage 2 — Sub-County Dispatch Hub Siting:</strong> Drill into any county to inspect
+              its WorldPop-modeled population density heatmap and evaluate 3 highway-corridor candidate
+              dispatch hubs with 20-minute drive-time catchments and live multi-criteria weight sliders.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="sec-2" class="doc-section">
+          <span class="section-num">SECTION 02</span>
+          <h2 class="section-heading">Design Architecture &amp; Component Topology</h2>
+          <p>
+            The application is engineered as a modular client-side Single Page Application (SPA) with
+            zero backend database latency: all 47 county indicators, 141 candidate highway hubs, and
+            simplified geoBoundaries KEN ADM1 polygons (<span class="mono">839 KB</span> GeoJSON) are
+            bundled and indexed in memory for instantaneous filtering, Data-Driven Styling, and
+            real-time score recalculation.
+          </p>
+
+          <!-- SVG Architecture Diagram -->
+          <div class="diagram-card">
+            <svg viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="System Architecture Diagram">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+              </defs>
+
+              <!-- Background Groups -->
+              <rect x="14" y="14" width="892" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+              <text x="30" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e40af">PRESENTATION &amp; NAVIGATION SHELL (App.tsx)</text>
+              <rect x="30" y="45" width="250" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+              <text x="155" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Top Menu Bar (Blue-Green-Brown + Logo)</text>
+              <rect x="296" y="45" width="290" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+              <text x="441" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Left Analytics Console (432px Split-Pane)</text>
+              <rect x="602" y="45" width="286" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+              <text x="745" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Modals &amp; Drawers (Directory + Methodology)</text>
+
+              <!-- State & Domain Layer -->
+              <rect x="14" y="110" width="420" height="145" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+              <text x="30" y="133" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#15803d">STATE &amp; ANALYTICS ENGINE</text>
+              <rect x="30" y="145" width="185" height="44" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+              <text x="122" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">LayerSwitcher.tsx</text>
+              <text x="122" y="180" text-anchor="middle" font-size="10" fill="#475569">3 Modes + Child Pov. Slider</text>
+
+              <rect x="230" y="145" width="188" height="44" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+              <text x="324" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">SuitabilityPanel.tsx</text>
+              <text x="324" y="180" text-anchor="middle" font-size="10" fill="#475569">Weight Sliders + Hub Ranking</text>
+
+              <rect x="30" y="200" width="388" height="42" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+              <text x="224" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">CountyDirectoryDrawer.tsx &amp; MethodologyModal.tsx</text>
+              <text x="224" y="233" text-anchor="middle" font-size="10" fill="#475569">Searchable 47-County Table, Severe Filter (18), PDF Docs Export</text>
+
+              <!-- Data Layer -->
+              <rect x="14" y="282" width="420" height="132" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+              <text x="30" y="305" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#92400e">IN-MEMORY GEOSPATIAL DATA STORE</text>
+              <rect x="30" y="317" width="185" height="82" rx="6" fill="#ffffff" stroke="#fde68a" />
+              <text x="122" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">kenya-counties.geojson</text>
+              <text x="122" y="352" text-anchor="middle" font-size="10" fill="#475569">47 ADM1 Polygons</text>
+              <text x="122" y="367" text-anchor="middle" font-size="10" fill="#475569">geoBoundaries simplified</text>
+              <text x="122" y="382" text-anchor="middle" font-size="10" fill="#475569">Key: properties.shapeName</text>
+
+              <rect x="230" y="317" width="188" height="82" rx="6" fill="#ffffff" stroke="#fde68a" />
+              <text x="324" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">kenyaCountiesData.ts</text>
+              <text x="324" y="352" text-anchor="middle" font-size="10" fill="#475569">KNBS Tables 3.1, 3.2, E.2</text>
+              <text x="324" y="367" text-anchor="middle" font-size="10" fill="#475569">141 Candidate Hub Sites</text>
+              <text x="324" y="382" text-anchor="middle" font-size="10" fill="#475569">PRNG + Point-in-Polygon</text>
+
+              <!-- Map Viewport Layer -->
+              <rect x="460" y="110" width="446" height="304" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="478" y="133" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0f172a">GOOGLE MAPS PLATFORM VIEWPORT (@vis.gl/react-google-maps)</text>
+
+              <rect x="478" y="148" width="410" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="683" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">APIProvider + GoogleMap (mapId="DEMO_MAP_ID", region="KE")</text>
+              <text x="683" y="184" text-anchor="middle" font-size="10" fill="#475569">Satellite (Hybrid) / Terrain / Roads Basemaps + MapCameraController + MapHoverReadout</text>
+
+              <rect x="478" y="208" width="198" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="577" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">CountyGeoJsonLayer.tsx</text>
+              <text x="577" y="244" text-anchor="middle" font-size="10" fill="#475569">map.data.setStyle() Choropleth</text>
+              <text x="577" y="258" text-anchor="middle" font-size="10" fill="#475569">fitBounds() &amp; Hover Overrides</text>
+
+              <rect x="690" y="208" width="198" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="789" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">CountyInfoWindow.tsx</text>
+              <text x="789" y="244" text-anchor="middle" font-size="10" fill="#475569">Severity Badge, Tables 3.1/3.2/E.2</text>
+              <text x="789" y="258" text-anchor="middle" font-size="10" fill="#475569">Logistics Tip &amp; Site CTA</text>
+
+              <rect x="478" y="284" width="198" height="114" rx="6" fill="#fef2f2" stroke="#fca5a5" />
+              <text x="577" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">PopulationHeatmapLayer.tsx</text>
+              <text x="577" y="322" text-anchor="middle" font-size="10" fill="#7f1d1d">Primary: deck.gl HeatmapLayer</text>
+              <text x="577" y="337" text-anchor="middle" font-size="10" fill="#7f1d1d">via GoogleMapsOverlay (WebGL2)</text>
+              <line x1="494" y1="348" x2="660" y2="348" stroke="#fecaca" />
+              <text x="577" y="364" text-anchor="middle" font-size="10" fill="#7f1d1d">Fallback: CanvasHeatmapOverlay</text>
+              <text x="577" y="379" text-anchor="middle" font-size="10" fill="#7f1d1d">(2D OverlayView if no WebGL2)</text>
+
+              <rect x="690" y="284" width="198" height="114" rx="6" fill="#f0fdfa" stroke="#5eead4" />
+              <text x="789" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">CandidateHubOverlay.tsx</text>
+              <text x="789" y="324" text-anchor="middle" font-size="10" fill="#115e59">3 Ranked AdvancedMarker Pins</text>
+              <text x="789" y="340" text-anchor="middle" font-size="10" fill="#115e59">(#1 Teal, #2 Sky, #3 Slate)</text>
+              <text x="789" y="360" text-anchor="middle" font-size="10" fill="#115e59">20-Min Drive-Time Circles</text>
+              <text x="789" y="376" text-anchor="middle" font-size="10" fill="#115e59">(12.5–18.5 km Radius)</text>
+
+              <!-- Arrows -->
+              <line x1="224" y1="86" x2="224" y2="108" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+              <line x1="683" y1="86" x2="683" y2="108" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+              <line x1="224" y1="280" x2="224" y2="257" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+              <line x1="434" y1="185" x2="458" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+              <line x1="434" y1="345" x2="458" y2="345" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+            </svg>
+            <div class="diagram-caption">
+              Figure 1 — Layered Component &amp; Geospatial Rendering Architecture of the Kenya Food Bank Mapper
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Technology Stack &amp; Module Inventory</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Layer / Module</th>
+                <th style="width: 28%;">Package / File</th>
+                <th>Architectural Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>UI Framework</strong></td>
+                <td><span class="mono">react ^19.0.1</span>, <span class="mono">vite ^8.3.0</span>, <span class="mono">tailwindcss ^4.3.3</span></td>
+                <td>Responsive split-pane console, custom range sliders (<span class="mono">.mapper-slider</span>), Plus Jakarta Sans / Public Sans / JetBrains Mono typography.</td>
+              </tr>
+              <tr>
+                <td><strong>Maps SDK Wrapper</strong></td>
+                <td><span class="mono">@vis.gl/react-google-maps ^1.10.2</span></td>
+                <td>Manages Google Maps JS API lifecycle (<span class="mono">APIProvider</span>, <span class="mono">Map</span>, <span class="mono">InfoWindow</span>, <span class="mono">AdvancedMarker</span>, <span class="mono">Circle</span>) with <span class="mono">region="KE"</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>WebGL2 Heatmap</strong></td>
+                <td><span class="mono">@deck.gl/aggregation-layers ^9.4.2</span>, <span class="mono">@deck.gl/google-maps</span></td>
+                <td>GPU-accelerated <span class="mono">HeatmapLayer</span> rendered via <span class="mono">GoogleMapsOverlay</span> with automatic 2D <span class="mono">OverlayView</span> canvas fallback if WebGL2 is absent.</td>
+              </tr>
+              <tr>
+                <td><strong>Domain Orchestrator</strong></td>
+                <td><span class="mono">src/App.tsx</span></td>
+                <td>Coordinates active layer mode, child poverty threshold, basemap selection, county selection, camera focus, and suitability state.</td>
+              </tr>
+              <tr>
+                <td><strong>Spatial &amp; Data Engine</strong></td>
+                <td><span class="mono">src/data/kenyaCountiesData.ts</span>, <span class="mono">src/types/county.ts</span></td>
+                <td>Stores 47 KNBS-calibrated county records, 141 verified highway hubs, <span class="mono">rankCandidateHubs()</span>, and <span class="mono">generateCountyPopulationPoints()</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Choropleth Renderer</strong></td>
+                <td><span class="mono">src/components/CountyGeoJsonLayer.tsx</span></td>
+                <td>Loads 47 ADM1 boundaries into <span class="mono">map.data</span>, applies Data-Driven Styling via <span class="mono">setStyle()</span>, and handles hover/click/<span class="mono">fitBounds</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="sec-3" class="doc-section">
+          <span class="section-num">SECTION 03</span>
+          <h2 class="section-heading">Visual Walkthrough &amp; Application Screenshots</h2>
+          <p>
+            The following screenshots were captured directly from the live running application at
+            <span class="mono">1440×900</span> resolution, demonstrating each operational workflow.
+          </p>
+
+          <figure class="screenshot-card">
+            <img src="/docs-screenshots/01_national_vulnerability.png" alt="National Food Budget Vulnerability Choropleth View" />
+            <figcaption>
+              <strong>Figure 2 — National 47-County View (Food Budget Vulnerability Mode)</strong>
+              Top navigation bar uses a blue-green-brown gradient with the circular emblem, enlarged sans-serif navigation links, and a Reset National View button. The left console displays live national KPIs (18/47 Severe Need, 6 counties &gt;90% market reliance) alongside the 3-mode choropleth switcher and highest-stress quick-inspect list.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <img src="/docs-screenshots/02_county_infowindow.png" alt="Turkana County InfoWindow Inspection" />
+            <figcaption>
+              <strong>Figure 3 — County InfoWindow Analytics (Turkana County Example)</strong>
+              Clicking any polygon or quick-inspect item opens a structured Google Maps InfoWindow displaying the Severe Need badge, Table 3.1 horizontal stacked food-sourcing bar (89% purchase, 5% own production, 6% gift) with a dynamic logistics rule, Table 3.2 monthly spending stress (KSh 4,320 / KSh 5,760 = 75.0%), Annex E.2 child poverty rate (82.7%), and the build-site launch action.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <img src="/docs-screenshots/03_child_nutrition_layer.png" alt="Child Nutrition Targeting Choropleth with Interactive Threshold Slider" />
+            <figcaption>
+              <strong>Figure 4 — Child Nutrition Targeting (Annex E.2) with Threshold Slider</strong>
+              Switching to Child Nutrition Targeting reveals an interactive 0%–80% threshold slider (shown at &ge;50%, highlighting 18 counties in deep rose/crimson while dimming counties below the selected threshold).
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <img src="/docs-screenshots/04_site_suitability_turkana.png" alt="Turkana County Build-Site Suitability Analysis" />
+            <figcaption>
+              <strong>Figure 5 — Food Bank Build-Site Suitability Mode (Turkana County)</strong>
+              Zooms cleanly to the target county boundary, keeps the interior clear, overlays the WorldPop settlement HeatmapLayer, renders 3 ranked candidate dispatch hubs (#1 Kakuma, #2 Lodwar, #3 Lokichar) with 20-minute drive-time reach circles, and enables real-time re-ranking via the 50% / 30% / 20% suitability weight sliders.
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <img src="/docs-screenshots/05_severe_counties_directory.png" alt="47-County Vulnerability Directory Slide-Over Drawer" />
+            <figcaption>
+              <strong>Figure 6 — 47-County Vulnerability Directory Drawer</strong>
+              Accessible from "Severe Counties" or "All 47 Counties", providing instant search by county/HQ/region, Severe Need (18) vs. All 47 filtering, sorted tabular comparisons, and one-click "Locate Hubs" jump triggers.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="sec-4" class="doc-section">
+          <span class="section-num">SECTION 04</span>
+          <h2 class="section-heading">Core Application Functionalities</h2>
+
+          <h3 class="sub-heading">4.1 Top Navigation Bar &amp; Split-Pane Console Shell</h3>
+          <ul>
+            <li><strong>Brand Anchor &amp; Reset:</strong> Clicking the circular logo or <em>Kenya Food Bank Mapper</em> resets suitability mode, closes active InfoWindows, and re-fits the camera to Kenya's national bounds (<span class="mono">-4.75° to 5.05° lat</span>, <span class="mono">33.9° to 41.9° lng</span>).</li>
+            <li><strong>Primary Navigation Links:</strong> <em>National Map</em>, <em>Severe Counties</em> (opens directory pre-filtered to 18 severe-need counties), <em>Site Suitability</em> (jumps to active or top severe county, defaulting to Turkana), and <em>Methodology</em> (opens the methodology and PDF export dialog).</li>
+            <li><strong>Basemap Switcher:</strong> Instant toggling between Google Maps <span class="mono">hybrid</span> (Satellite Imagery), <span class="mono">terrain</span>, and <span class="mono">roadmap</span> layers in the viewport header.</li>
+            <li><strong>Hover Readout Pill:</strong> <span class="mono">MapHoverReadout.tsx</span> displays live county name, active layer metric, and severity classification in the bottom-left map corner on polygon hover.</li>
+          </ul>
+
+          <h3 class="sub-heading">4.2 Three-Mode Data-Driven Choropleth Styling</h3>
+          <p>
+            <span class="mono">CountyGeoJsonLayer.tsx</span> binds <span class="mono">kenya-counties.geojson</span>
+            using <span class="mono">idPropertyName: 'shapeName'</span> and executes <span class="mono">map.data.setStyle()</span>
+            reactively whenever <span class="mono">activeMode</span>, <span class="mono">childPovertyThreshold</span>,
+            <span class="mono">selectedCountyId</span>, or <span class="mono">suitabilityCountyId</span> updates.
+            Hovering temporarily overrides stroke weight (<span class="mono">2.8px</span> white outline, <span class="mono">zIndex: 15</span>)
+            without re-attaching event listeners.
+          </p>
+
+          <h3 class="sub-heading">4.3 Interactive County InfoWindow &amp; Logistics Decision Rules</h3>
+          <p>
+            Clicking any county polygon computes its <span class="mono">SeverityTier</span> and dynamic
+            procurement recommendation in <span class="mono">src/types/county.ts</span>:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Indicator Rule</th>
+                <th>Condition</th>
+                <th>UI Output / Operational Guidance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Severity Classification</strong></td>
+                <td><span class="mono">food_share_pct &ge; 65 || child_poverty_pct &ge; 50</span></td>
+                <td>Red badge: <strong>Severe Need</strong> (18 counties nationally). Elevated Need if food share &ge;57% or child poverty &ge;36%; otherwise Moderate Need.</td>
+              </tr>
+              <tr>
+                <td><strong>High Market Dependency</strong></td>
+                <td><span class="mono">purchase_pct &gt; 85%</span></td>
+                <td><em>"High market dependency: prioritize direct food distribution"</em></td>
+              </tr>
+              <tr>
+                <td><strong>Surplus Local Production</strong></td>
+                <td><span class="mono">own_prod_pct &gt; 20%</span></td>
+                <td><em>"High local farming: source surplus locally"</em></td>
+              </tr>
+              <tr>
+                <td><strong>Mixed Sourcing</strong></td>
+                <td>All other counties</td>
+                <td><em>"Mixed food sourcing: combine regional procurement with buffer stocks"</em></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-heading">4.4 Build-Site Suitability Mode</h3>
+          <p>
+            Clicking <em>"Find Food Bank Build Sites in This County"</em> transitions the map to sub-county siting mode:
+          </p>
+          <ol>
+            <li><strong>Camera Fit &amp; Masking:</strong> Fits map bounds to the county's GeoJSON bounding box with symmetric <span class="mono">32px</span> padding; dims surrounding counties (<span class="mono">#0F172A</span> at 18% opacity) and clears the target county interior (<span class="mono">fillOpacity: 0.08</span>, <span class="mono">3px</span> red border) so terrain and heatmap gradients remain unobstructed.</li>
+            <li><strong>WorldPop Heatmap Layer:</strong> Renders weighted settlement points inside the county polygon, toggleable via <em>Heatmap: On/Off</em>.</li>
+            <li><strong>3 Highway Candidate Hubs &amp; 20-Min Catchments:</strong> Renders custom <span class="mono">AdvancedMarker</span> pins (#1 Teal, #2 Sky, #3 Slate) and geodesic <span class="mono">Circle</span> overlays showing 20-minute drive-time reach (<span class="mono">12.5–18.5 km</span>) and estimated residents served.</li>
+            <li><strong>Live Multi-Criteria Re-Ranking:</strong> Adjusting any of the three weight sliders immediately re-computes composite scores, re-sorts the 3 hub cards, and updates map pin badges (<span class="mono">#1</span>, <span class="mono">#2</span>, <span class="mono">#3</span>) in real time.</li>
+          </ol>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="sec-5" class="doc-section">
+          <span class="section-num">SECTION 05</span>
+          <h2 class="section-heading">Data Sources, Methodology &amp; Scoring Formulas</h2>
+
+          <h3 class="sub-heading">5.1 KNBS KCHS Statistical Indicators &amp; Choropleth Thresholds</h3>
+          <p>
+            County socioeconomic metrics are structured around the Kenya National Bureau of Statistics
+            (KNBS) <em>Kenya Continuous Household Survey (KCHS) Poverty Report</em>:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Layer Mode</th>
+                <th>Source Table</th>
+                <th>Color Ramp &amp; Classification Breakpoints</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Food Budget Vulnerability</strong></td>
+                <td>Table 3.2 (<span class="mono">food_share_pct</span>)</td>
+                <td>
+                  <span class="swatch" style="background:#dc2626"></span>&gt;65% Severe (<span class="mono">0.64</span> opacity, 13 counties) ·
+                  <span class="swatch" style="background:#f97316"></span>60–65% High ·
+                  <span class="swatch" style="background:#fbbf24"></span>55–60% Watch ·
+                  <span class="swatch" style="background:#14b8a6"></span>&lt;55% Moderate
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Market Dependency</strong></td>
+                <td>Table 3.1 (<span class="mono">purchase_pct</span>)</td>
+                <td>
+                  <span class="swatch" style="background:#ea580c"></span>&gt;90% Critical (<span class="mono">0.66</span> opacity, 6 counties) ·
+                  <span class="swatch" style="background:#f59e0b"></span>80–90% High ·
+                  <span class="swatch" style="background:#fcd34d"></span>70–80% Mixed ·
+                  <span class="swatch" style="background:#10b981"></span>&lt;70% Farm-Led
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Child Nutrition Targeting</strong></td>
+                <td>Annex E.2 (<span class="mono">child_poverty_pct</span>)</td>
+                <td>
+                  <span class="swatch" style="background:#9f1239"></span>&ge;70% Extreme ·
+                  <span class="swatch" style="background:#e11d48"></span>50–70% Severe ·
+                  <span class="swatch" style="background:#ec4899"></span>35–50% Elevated ·
+                  <span class="swatch" style="background:#8b5cf6"></span>&lt;35% ·
+                  <span class="swatch" style="background:#cbd5e1"></span>Below Filter (&lt; slider)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-heading">5.2 Multi-Criteria Hub Suitability Scoring Formula</h3>
+          <p>
+            Each county defines 3 candidate dispatch hubs situated along primary Kenyan trunk highways
+            (A1, A2, A3, A14, A104, A109, and B1–B9 corridors). Every candidate site carries three
+            <span class="mono">0–100</span> normalized sub-scores: Population Density (<span class="mono">popDensityScore</span>),
+            Highway Access (<span class="mono">highwayAccessScore</span>), and Distance Gap from Existing Hubs
+            (<span class="mono">hubDistanceScore</span>). Given user slider values <span class="mono">(W_pop, W_hwy, W_hub)</span>:
+          </p>
+          <div class="formula-box">
+            W_total = W_pop + W_hwy + W_hub<br />
+            w_pop = W_pop / W_total &nbsp;(default 0.50) &nbsp;|&nbsp;
+            w_hwy = W_hwy / W_total &nbsp;(default 0.30) &nbsp;|&nbsp;
+            w_hub = W_hub / W_total &nbsp;(default 0.20)<br /><br />
+            CompositeScore = round((popDensityScore × w_pop + highwayAccessScore × w_hwy + hubDistanceScore × w_hub) × 10) / 10
+          </div>
+          <p>
+            Sites are sorted descending by <span class="mono">CompositeScore</span> and assigned ranks
+            <span class="mono">1</span>, <span class="mono">2</span>, and <span class="mono">3</span>. If all
+            sliders are moved to zero, weights gracefully revert to the <span class="mono">50% / 30% / 20%</span> baseline.
+            The 20-minute drive-time reach radius (<span class="mono">driveRadiusMeters</span>) spans
+            <span class="mono">12,500 m</span> in dense urban corridors (e.g., Nairobi/Mombasa) up to
+            <span class="mono">18,500 m</span> along open arterial trunk highways.
+          </p>
+
+          <h3 class="sub-heading">5.3 WorldPop Density Cluster Generation &amp; Boundary Verification</h3>
+          <p>
+            <span class="mono">generateCountyPopulationPoints(county, geojson)</span> generates repeatable
+            weighted settlement points per county using a deterministic Mulberry32 PRNG seeded by
+            <span class="mono">county.code × 7919 + 42</span>:
+          </p>
+          <ul>
+            <li>
+              <strong>Gaussian Settlement Anchors:</strong> Applies Box–Muller normal sampling around the
+              county headquarters (<span class="mono">44</span> points) and each of the 3 hub towns
+              (<span class="mono">38</span> points each), decaying weight exponentially from cluster centers
+              (<span class="mono">exp(-(z0² + z1²) × 0.25)</span>).
+            </li>
+            <li>
+              <strong>Rural Dispersion &amp; Polygon Clipping:</strong> Adds up to <span class="mono">45</span>
+              low-weight background points inside the county bounding box. Every generated point is validated
+              via ray-casting <span class="mono">isPointInGeoFeature()</span> against both outer rings and interior
+              holes of Polygon/MultiPolygon geometries. All 141 candidate hub coordinates were verified
+              to lie strictly inside their county polygons (<span class="mono">Outside hubs: 0</span>).
+            </li>
+            <li>
+              <strong>Dual-Path Heatmap Rendering:</strong> Uses <span class="mono">HeatmapLayer</span>
+              (<span class="mono">radiusPixels: 42</span>, <span class="mono">intensity: 1.4</span>,
+              <span class="mono">threshold: 0.08</span>) via <span class="mono">GoogleMapsOverlay</span> when
+              WebGL2 is supported, and transparently falls back to a custom <span class="mono">google.maps.OverlayView</span>
+              2D radial-gradient canvas renderer in headless or non-GPU environments.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="sec-6" class="doc-section">
+          <span class="section-num">SECTION 06</span>
+          <h2 class="section-heading">Data Schema, Reliability &amp; Build Pipeline</h2>
+
+          <h3 class="sub-heading">6.1 Core TypeScript Interfaces (<span class="mono">src/types/county.ts</span>)</h3>
+          <pre>export interface CountyMetrics {
+  id: string;                      // Matches GeoJSON properties.shapeName
+  displayName: string;
+  code: number;                    // KNBS County Code (1–47)
+  region: string;
+  capital: string;
+  population2022: number;
+  purchase_pct: number;            // KNBS Table 3.1
+  own_prod_pct: number;            // KNBS Table 3.1
+  gift_pct: number;                // KNBS Table 3.1
+  mean_food_spend_ksh: number;     // KNBS Table 3.2
+  mean_total_spend_ksh: number;    // KNBS Table 3.2
+  food_share_pct: number;          // KNBS Table 3.2
+  child_poverty_pct: number;       // KNBS Annex Table E.2
+  center: { lat: number; lng: number };
+  hubSites: [CandidateHubSite, CandidateHubSite, CandidateHubSite];
+}</pre>
+
+          <h3 class="sub-heading">6.2 Maps API Provisioning, Attribution &amp; Quota Resilience</h3>
+          <ul>
+            <li><strong>API Key Injection:</strong> Consumed solely via <span class="mono">import.meta.env.VITE_GOOGLE_MAPS_API_KEY</span> with no hardcoded credentials or user-facing API key input forms.</li>
+            <li><strong>Compliance &amp; Attribution:</strong> <span class="mono">&lt;GoogleMap&gt;</span> sets <span class="mono">mapId="DEMO_MAP_ID"</span> and <span class="mono">internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}</span>; <span class="mono">&lt;APIProvider&gt;</span> loads <span class="mono">libraries={['marker']}</span> for <span class="mono">AdvancedMarker</span>.</li>
+            <li><strong>Quota &amp; Failure Recovery:</strong> <span class="mono">src/main.tsx</span> installs a global <span class="mono">window.gm_authFailure</span> handler and <span class="mono">console.error</span> observer for <span class="mono">OverQuotaMapError</span> / <span class="mono">QuotaExceededError</span>, dispatching <span class="mono">gmp-quota-exceeded</span> to render a clear recovery banner in <span class="mono">App.tsx</span>.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Build &amp; Verification Commands:</strong> Type-checking runs via <span class="mono">npm run lint</span>
+            (<span class="mono">tsc --noEmit</span> with <span class="mono">"types": ["vite/client", "google.maps"]</span>) and production
+            bundling runs via <span class="mono">npm run build</span> (<span class="mono">vite build</span>), copying all static assets
+            including screenshots and PDF documentation into <span class="mono">dist/</span>.
+          </div>
+        </section>
+      </div>
+
+      <footer class="doc-footer">
+        <span>Kenya Food Bank Logistics &amp; Suitability Mapper — Technical Reference</span>
+        <span>Generated November 28, 2026 · All 47 Kenyan Counties</span>
+      </footer>
+    </main>
+  </body>
+</html>
