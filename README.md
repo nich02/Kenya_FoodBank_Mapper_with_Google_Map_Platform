@@ -57,10 +57,9 @@ In-Memory Geospatial Data Store                ├── 3 Ranked AdvancedMarker
  ├── kenya-counties.geojson (47 ADM1)          └── 20-Min Drive-Time Circles (12.5–18.5 km)
  └── kenyaCountiesData.ts (KNBS + 141 Hubs)
 
+```
 
 <img width="1022" height="532" alt="image" src="https://github.com/user-attachments/assets/317d3a00-61f3-45a7-8f68-38265bd8f86f" />
-
-```
 
 ### Technology Stack
 
