@@ -118,12 +118,12 @@ CompositeScore = round((popDensityScore × w_pop + highwayAccessScore × w_hwy +
 
 ### Prerequisites
 * Node.js 18+
-* Google Maps Platform API key (`VITE_GOOGLE_MAPS_API_KEY`) with Maps JavaScript API enabled
+* Google Maps Platform API key (`GOOGLE_MAPS_API_KEY`) with Maps JavaScript API enabled
 
 ### Environment Setup
 Create a `.env` file in the root directory:
 ```env
-VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 ```
 
 ### Development, Verification & Build
@@ -145,10 +145,9 @@ npm run build
 
 ---
 
-## Author
+### Author
 
 **Nicholas Musau** — Google Developer Expert (Earth Engine) | Sustainable Finance & Climate Risk Portfolio Analyst  
 [LinkedIn](https://linkedin.com/in/nicholas-musau)
-````[cite: 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+````
 
-Let me know if you'd like a shorter LinkedIn post to share alongside this repo!
